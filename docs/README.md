@@ -14,7 +14,8 @@
 | `the-pointwise-limit.md` | The core theoretical result | Before designing any regulariser |
 | `related-work.md` | ZLEN analysis + literature still to check | Writing up, or checking novelty |
 
-`../CLAUDE.md` holds the condensed version and is loaded automatically by Claude each
+`handoffs/2026-12-04-phase-b-results.md` is the current handoff. `../CLAUDE.md` holds the
+condensed version and is loaded automatically by Claude each
 session. These documents are the long form.
 
 ## The one-paragraph version
@@ -29,7 +30,12 @@ structurally impossible, which explains why earlier training attempts dimmed the
 rather than cleaning it. Phase B therefore leaves pointwise operation: split the image
 into base and detail, brighten the base with the existing curve, and give the detail its
 own gain. Vanilla Zero-DCE is the exact special case where the two gains are forced
-equal.
+equal. Experiments 5.0-5.3 confirmed this works: brightness varies 1.8% across the whole
+gamma range, noise amplification falls 78x to 2.6x, and the decoupling ratio goes from
+1.0040 (vanilla, where theory fixes it) to 21.4. A literature check then established that
+the decomposition itself is prior art - ExCNet, ACM MM 2019 - but that it and every other
+known method lock the detail gain to the brightness gain, which is what our free gamma
+breaks.
 
 ## Conventions
 
